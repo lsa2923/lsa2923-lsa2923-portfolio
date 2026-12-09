@@ -1,0 +1,140 @@
+/* =========================================
+   NEW: новий стиль. Діє, поки на <html> немає класу style-old
+   (його вмикає кнопка Persona Mod з theme.js)
+   ========================================= */
+
+
+/* =========================================
+   КНОПКА PERSONA MOD (в обох стилях)
+   ========================================= */
+.mod-toggle {
+    position: absolute;
+    right: 28px;
+    top: 50%;
+    transform: translateY(-50%);
+    z-index: 5;
+    width: 44px;
+    height: 44px;
+    padding: 0;
+    border: 0;
+    border-radius: 50%;
+    background: transparent;
+    cursor: pointer;
+    transition: transform 0.2s ease;
+}
+.mod-toggle:hover { transform: translateY(-50%) scale(1.1); }
+.mod-toggle:focus { outline: none; }
+.mod-toggle:focus-visible { outline: 2px solid #ffffff; outline-offset: 4px; }
+
+.mod-toggle::before,
+.mod-toggle::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: 50%;
+    background: #ffffff;
+    -webkit-mask: radial-gradient(farthest-side, transparent calc(100% - 5px), #000 calc(100% - 4px));
+            mask: radial-gradient(farthest-side, transparent calc(100% - 5px), #000 calc(100% - 4px));
+}
+.mod-toggle::after { display: none; }
+
+/* Увімкнений старий стиль: кольорове кільце */
+.mod-toggle[aria-pressed="true"]::before,
+.mod-toggle[aria-pressed="true"]::after {
+    background: conic-gradient(from 0deg, #6C3569, #E76524, #0EB2F4, #FBDA24, #B40000, #133715, #6C3569);
+    animation: mod-spin 4s linear infinite;
+}
+.mod-toggle[aria-pressed="true"]::after { display: block; filter: blur(5px); opacity: 0.55; }
+
+@keyframes mod-spin { to { transform: rotate(360deg); } }
+
+@media (max-width: 900px) {
+    .mod-toggle { right: 12px; width: 36px; height: 36px; }
+}
+@media (prefers-reduced-motion: reduce) {
+    .mod-toggle::before, .mod-toggle::after { animation: none; }
+}
+
+
+/* =========================================
+   ШАПКА
+   ========================================= */
+html:not(.style-old) body .apple-body { fill: none; stroke: currentColor; }
+html:not(.style-old) body .apple-l { fill: currentColor; }
+
+/* Кільце яблука: фіолетове при наведенні, рожеве там, де ти зараз (.active стоїть пізніше) */
+html:not(.style-old) body .home-link:hover { border-color: #6C3569 !important; }
+html:not(.style-old) body .home-link.active { border-color: #F683E1 !important; }
+
+/* Підкреслення (на "Про мене" свій чорно-білий стиль) */
+html:not(.style-old) body:not(.about-page) .main-menu a:not(.home-link):not(.active)::after { background-color: #6C3569; }
+html:not(.style-old) body:not(.about-page) .main-menu a:not(.home-link):not(.active):hover::after { background-color: #6C3569 !important; width: 100%; }
+html:not(.style-old) body:not(.about-page) .main-menu a.active::after { background-color: #F683E1; width: 100%; }
+
+html:not(.style-old) body.schedule-page,
+html:not(.style-old) body.projects-page,
+html:not(.style-old) body.gallery-page,
+html:not(.style-old) body.support-page,
+html:not(.style-old) body.contacts-page { background-color: #0E0E0E; }
+
+
+/* =========================================
+   ПРО МЕНЕ
+   ========================================= */
+html:not(.style-old) body.about-page .home-link:hover { border-color: #ffffff !important; }
+
+
+/* =========================================
+   РОЗКЛАД
+   ========================================= */
+html:not(.style-old) .schedule-section { background: #0E0E0E; }
+html:not(.style-old) .schedule-bg-water { display: block; mix-blend-mode: luminosity; opacity: 0.2; }
+
+html:not(.style-old) .schedule-row { background-color: #1B1B1B; border-radius: 45px; box-shadow: none; }
+html:not(.style-old) .schedule-card { background-color: #6C3569; }
+html:not(.style-old) .schedule-card:hover { box-shadow: 0 10px 20px rgba(0, 0, 0, 0.6); }
+
+
+/* =========================================
+   ПРОЄКТИ
+   ========================================= */
+html:not(.style-old) .projects-section { background: #0E0E0E; }
+html:not(.style-old) .projects-bg-fog { display: block; mix-blend-mode: normal; opacity: 0.1; }
+
+html:not(.style-old) .project-card { background-color: rgba(108, 53, 105, 0.35); }
+
+
+/* =========================================
+   ГАЛЕРЕЯ
+   ========================================= */
+html:not(.style-old) .gallery-section {
+    background-color: #161616;
+    background-image:
+        radial-gradient(circle, rgba(255, 255, 255, 0.14) 4px, transparent 4.5px),
+        radial-gradient(circle, rgba(255, 255, 255, 0.14) 4px, transparent 4.5px);
+}
+html:not(.style-old) .pager button { background-color: #6C3569; color: #ffffff; }
+html:not(.style-old) .pager button.current { background-color: #F683E1; color: #ffffff; }
+html:not(.style-old) .pager .dots { color: #F683E1; }
+html:not(.style-old) .gallery-grid img { background-color: rgba(108, 53, 105, 0.25); }
+html:not(.style-old) .gallery-msg { color: #F683E1; }
+html:not(.style-old) .filter-btn,
+html:not(.style-old) .filter-panel { background-color: #6C3569; }
+
+
+/* =========================================
+   ПІДТРИМКА
+   ========================================= */
+html:not(.style-old) .support-main:hover { box-shadow: 0 12px 35px rgba(246, 131, 225, 0.35); }
+html:not(.style-old) .support-note a { color: #F683E1; }
+html:not(.style-old) .support-note a:hover { color: #ffffff; }
+
+
+/* =========================================
+   КОНТАКТИ
+   ========================================= */
+html:not(.style-old) .contacts-section { background: linear-gradient(180deg, #242424 22%, #0E0E0E 87%); }
+html:not(.style-old) .contacts-notice { background: rgba(108, 53, 105, 0.35); }
+html:not(.style-old) .lid { background: #6C3569; }
+html:not(.style-old) .lid-top { border-bottom-color: #2b1229; }
+html:not(.style-old) .lid-bot { border-top-color: #2b1229; }

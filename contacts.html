@@ -1,0 +1,460 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lsa2923 | Контакти</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Coda+Caption:wght@800&family=Protest+Revolution&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="new.css">
+    <script src="theme.js"></script>
+
+    <style>
+        /* Шапка сторінки "Контакти" */
+        .contacts-page .main-menu a:not(.home-link):not(.active)::after { background-color: #E74728; }
+        .contacts-page .main-menu a.active::after { background-color: #FF7F02; width: 100%; }
+        .contacts-page .main-menu a:not(.home-link):not(.active):hover::after { background-color: #E74728 !important; width: 100%; }
+        .contacts-page .home-link:hover { border-color: #E74728 !important; }
+
+        .contacts-section {
+            min-height: calc(100vh - 94px);
+            padding: 45px 24px;
+            background: linear-gradient(175deg, #E76524 22%, #E74728 87%);
+            font-family: 'Coda Caption', sans-serif;
+            font-weight: 800;
+            color: #ffffff;
+        }
+
+        .contacts-layout {
+            display: grid;
+            grid-template-columns: minmax(0, 480px) 1fr;
+            gap: 70px;
+            max-width: 1000px;
+            margin: 0 auto;
+            align-items: start;
+        }
+
+        /* Форма зворотного зв'язку */
+        .field { margin-bottom: 38px; }
+
+        .contact-form input[type="email"],
+        .contact-form textarea {
+            display: block;
+            width: 100%;
+            background: #ffffff;
+            color: #222222;
+            font: inherit;
+            font-size: 16px;
+            outline: none;
+            transition: box-shadow 0.15s ease, border-color 0.15s ease;
+        }
+        .contact-form input[type="email"] {
+            height: 66px;
+            padding: 0 28px;
+            border: 1px solid #b5b5b5;
+            border-radius: 40px;
+        }
+        .contact-form textarea {
+            height: 185px;
+            padding: 14px 16px;
+            border: 1px solid #b5b5b5;
+            border-radius: 14px;
+            resize: none;
+        }
+        .contact-form ::placeholder { color: #8f8f8f; opacity: 1; }
+        .contact-form input:focus,
+        .contact-form textarea:focus,
+        .contact-form button:focus,
+        .contact-form button:focus-visible { outline: none; box-shadow: none; }
+        .contacts-section * { -webkit-tap-highlight-color: transparent; }
+
+        .contact-form .invalid { border-color: #B40000 !important; box-shadow: 0 0 0 6px #B40000 !important; animation: shake 0.3s; }
+        @keyframes shake { 25% { transform: translateX(-6px); } 75% { transform: translateX(6px); } }
+
+        .hint { margin: 9px 0 0 24px; font-size: 12px; line-height: 1.5; }
+        .hint.error { display: inline-block; padding: 6px 12px; background: #B40000; border-radius: 10px; }
+
+        .hp { position: absolute; left: -9999px; width: 1px; height: 1px; opacity: 0; }
+
+        .send-btn {
+            display: inline-flex; align-items: center; gap: 22px;
+            height: 56px; padding: 0 22px 0 30px;
+            background: #ffffff; color: #000000;
+            border: 1px solid #b5b5b5; border-radius: 40px;
+            font: inherit; font-size: 18px; cursor: pointer;
+            transition: transform 0.15s ease, opacity 0.15s ease;
+        }
+        .send-btn:hover:not(:disabled) { transform: translateY(-2px); }
+        .send-btn:disabled { opacity: 0.65; cursor: default; }
+
+        .status { margin-top: 16px; min-height: 22px; font-size: 14px; line-height: 1.5; }
+        .status.ok { color: #ffffff; }
+        .status.fail { display: inline-block; padding: 6px 12px; background: #B40000; border-radius: 10px; }
+
+        /* Живе око */
+        .eye-col { display: flex; justify-content: center; padding-top: 90px; }
+
+        .eye-wrap { --eye: clamp(170px, 24vw, 250px); position: relative; width: var(--eye); height: var(--eye); user-select: none; -webkit-user-select: none; }
+
+        .eye {
+            position: relative; width: 100%; height: 100%;
+            border-radius: 50%; background: #ffffff; overflow: hidden;
+            box-shadow: 0 8px 0 rgba(0, 0, 0, 0.12);
+        }
+
+        .pupil-box { position: absolute; left: 50%; top: 50%; width: 0; height: 0; z-index: 1; transition: transform 0.1s linear; }
+        .pupil {
+            position: absolute; width: calc(var(--eye) * 0.21); height: calc(var(--eye) * 0.21);
+            margin: calc(var(--eye) * -0.105) 0 0 calc(var(--eye) * -0.105);
+            border-radius: 50%; background: #000000;
+            transition: transform 0.2s ease;
+        }
+        .pupil i { position: absolute; top: 14%; right: 12%; width: 28%; height: 28%; border-radius: 50%; background: #ffffff; }
+
+        /* Повіки та емоції ока */
+        .lid {
+            position: absolute; left: -25%; width: 150%; height: 100%; z-index: 3;
+            background: #B40000; transition: transform 0.14s ease, border-radius 0.14s ease;
+        }
+        .lid-top { top: 0; transform: translateY(-101%); border-bottom: 4px solid #6d0000; }
+        .lid-bot { bottom: 0; transform: translateY(101%); border-top: 4px solid #6d0000; }
+
+        .eye-wrap[data-mood="closed"] .lid-top { transform: translateY(-50%); }
+        .eye-wrap[data-mood="closed"] .lid-bot { transform: translateY(50%); }
+
+        .eye-wrap[data-mood="squint"] .lid-top { transform: translateY(-72%); }
+        .eye-wrap[data-mood="squint"] .lid-bot { transform: translateY(72%); }
+
+        .eye-wrap[data-mood="shy"] .lid-top { transform: translateY(-80%); }
+        .eye-wrap[data-mood="shy"] .pupil { transform: scale(1.1); }
+
+        .eye-wrap[data-mood="peek"] .lid-top { transform: translateY(-62%); }
+        .eye-wrap[data-mood="peek"] .lid-bot { transform: translateY(76%); }
+
+        .eye-wrap[data-mood="loupe"] .lid-top { transform: translateY(-88%); }
+        .eye-wrap[data-mood="loupe"] .pupil { transform: scale(1.35); }
+
+        .eye-wrap[data-mood="angry"] .lid-top { transform: translateY(-62%) rotate(13deg); }
+        .eye-wrap[data-mood="angry"] .lid-bot { transform: translateY(88%); }
+        .eye-wrap[data-mood="angry"] .pupil { transform: scale(0.75); }
+        .eye-wrap[data-mood="angry"] .eye { animation: shake 0.12s 5; }
+
+        .eye-wrap[data-mood="happy"] .lid-bot { transform: translateY(56%); border-radius: 50% 50% 0 0 / 40% 40% 0 0; }
+        .eye-wrap[data-mood="happy"] .pupil { transform: scale(1.3); }
+        .eye-wrap[data-mood="happy"] .pupil i { width: 36%; height: 36%; }
+
+        .eye-wrap.blink .lid-top { transform: translateY(-50%); }
+        .eye-wrap.blink .lid-bot { transform: translateY(50%); }
+
+        /* Лупа */
+        .loupe-box {
+            position: absolute; left: 50%; top: 50%; z-index: 4; pointer-events: none;
+            width: calc(var(--eye) * 0.62); height: calc(var(--eye) * 0.62 * 1.1667);
+            margin: calc(var(--eye) * -0.31) 0 0 calc(var(--eye) * -0.31);
+            transition: transform 0.1s linear;
+        }
+        .loupe-box svg { width: 100%; height: 100%; opacity: 0; transform: scale(0.6) rotate(-20deg); transition: opacity 0.2s ease, transform 0.25s ease; }
+        .eye-wrap[data-mood="loupe"] .loupe-box svg { opacity: 1; transform: none; }
+
+        /* Іскорки */
+        .spark { position: absolute; font-size: 34px; color: #ffffff; opacity: 0; pointer-events: none; z-index: 5; }
+        .spark.s1 { top: -14px; right: -6px; }
+        .spark.s2 { bottom: 6px; left: -18px; font-size: 26px; }
+        .eye-wrap[data-mood="happy"] .spark { animation: pop 0.9s ease infinite; }
+        .eye-wrap[data-mood="happy"] .spark.s2 { animation-delay: 0.3s; }
+        @keyframes pop { 0% { opacity: 0; transform: scale(0.3); } 50% { opacity: 1; transform: scale(1.2); } 100% { opacity: 0; transform: scale(0.8); } }
+
+        /* Попередження внизу */
+        .contacts-notice {
+            max-width: 780px; margin: 30px auto 0; padding: 17px 28px;
+            background: rgba(255, 127, 2, 0.3); border-radius: 22px;
+            text-align: center; text-transform: uppercase;
+            font-size: 15px; line-height: 1.6; letter-spacing: 0.5px;
+        }
+
+        /* Адаптив */
+        @media (max-width: 860px) {
+            .contacts-layout { grid-template-columns: minmax(0, 1fr); gap: 20px; }
+            .eye-col { order: -1; padding-top: 0; }
+            .eye-wrap { --eye: 170px; }
+        }
+    </style>
+</head>
+<body class="contacts-page">
+    <!-- Шапка -->
+    <header>
+        <nav class="main-menu">
+            <a href="index.html" class="home-link" aria-label="Головна">
+                <svg class="apple" viewBox="0 0 64 64" aria-hidden="true"><path class="apple-body" d="M32 20C28 15 20 14 14 18C7 23 6 33 10 43C13 51 19 58 25 58C28 58 30 56.5 32 56.5C34 56.5 36 58 39 58C45 58 51 51 54 43C58 33 57 23 50 18C44 14 36 15 32 20Z"/><path class="apple-body" d="M33 17C33 10 37 5 44 3C45 10 40 16 33 17Z"/><path class="apple-l" d="M21.8 26.9 20.7 28.0 20.2 29.3 20.1 30.6 20.4 31.7 21.0 31.4 21.0 30.0 21.3 29.4 22.1 28.9 23.2 28.8 25.8 29.6 27.5 29.6 29.5 29.1 29.7 29.2 28.0 31.1 27.2 32.7 26.7 35.2 26.8 37.2 25.0 37.2 24.3 37.3 23.3 37.9 22.2 38.9 22.6 39.3 23.8 38.7 24.9 38.7 25.8 39.0 26.5 39.6 27.1 40.8 27.2 42.2 27.1 42.3 25.7 41.7 24.9 41.7 24.1 42.0 23.2 42.8 23.5 43.2 24.1 43.0 24.9 43.0 25.8 43.4 26.5 44.0 26.8 44.7 27.0 46.2 26.7 47.3 25.7 49.0 24.0 50.6 21.7 52.2 22.2 52.9 24.9 51.5 27.6 50.6 30.1 50.1 32.1 50.1 34.1 50.3 36.3 51.0 38.0 51.8 39.6 52.9 43.8 48.9 43.3 48.3 41.4 49.8 39.3 48.4 36.5 47.5 35.1 47.3 33.3 47.4 30.0 48.2 29.8 48.1 33.4 44.9 34.8 43.1 35.5 41.8 36.2 39.2 36.2 36.5 35.6 31.5 35.7 29.7 36.1 28.7 36.8 27.9 38.2 27.2 39.7 27.0 39.4 26.2 37.9 26.2 35.8 26.6 34.1 27.6 33.0 28.9 32.6 29.9 32.2 31.6 32.2 34.0 32.7 39.1 32.4 42.0 31.9 43.6 30.6 45.9 28.6 47.9 27.4 48.8 27.3 48.7 28.5 46.9 29.6 44.9 30.4 42.1 30.5 37.9 29.9 32.6 30.2 30.4 31.2 28.6 33.3 26.6 32.9 26.2 30.7 27.1 29.2 27.2 25.8 26.2 24.0 26.0 22.7 26.3Z"/></svg>
+            </a>
+            <a href="about.html">Про мене</a>
+            <a href="schedule.html">Розклад</a>
+            <a href="projects.html">Проєкти</a>
+            <a href="gallery.html">Галерея</a>
+            <a href="support.html">Підтримка</a>
+            <a href="contacts.html" class="active">Контакти</a>
+        </nav>
+    </header>
+
+    <main class="contacts-section">
+        <div class="contacts-layout">
+
+            <!-- Форма зворотного зв'язку -->
+            <form class="contact-form" id="form" novalidate>
+                <input class="hp" type="text" name="_honey" id="honey" tabindex="-1" autocomplete="off" aria-hidden="true">
+
+                <div class="field">
+                    <input type="email" id="email" name="email" placeholder="Ваш email" autocomplete="email" maxlength="120">
+                    <p class="hint" id="email-hint">Будь ласка, введіть адресу ел. пошти, на яку ви хочете отримати відповідь.</p>
+                </div>
+
+                <div class="field">
+                    <textarea id="message" name="message" placeholder="Я хочу піци…" maxlength="3000"></textarea>
+                    <p class="hint" id="message-hint">Вкажіть подробиці свого запиту. Робочі пропозиції та запити в коментарях на Twitch, YouTube або в Telegram не розглядаються. Використовуйте лише цю форму.</p>
+                </div>
+
+                <button type="submit" class="send-btn" id="send">
+                    <span id="send-label">Надіслати</span>
+                    <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#000" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg>
+                </button>
+                <p class="status" id="status" role="status"></p>
+            </form>
+
+            <!-- Живе око -->
+            <div class="eye-col">
+                <div class="eye-wrap" id="eye-wrap" data-mood="idle">
+                    <div class="eye" id="eye">
+                        <div class="pupil-box" id="pupil"><div class="pupil"><i></i></div></div>
+                        <div class="lid lid-top"></div>
+                        <div class="lid lid-bot"></div>
+                    </div>
+                    <div class="loupe-box" id="loupe">
+                        <svg viewBox="0 0 120 140" aria-hidden="true">
+                            <line x1="94" y1="96" x2="112" y2="128" stroke="#2b1212" stroke-width="13" stroke-linecap="round"/>
+                            <circle cx="60" cy="60" r="48" fill="rgba(255,255,255,0.22)" stroke="#2b1212" stroke-width="8"/>
+                            <path d="M30 48 A32 32 0 0 1 52 30" fill="none" stroke="#ffffff" stroke-width="6" stroke-linecap="round" opacity="0.85"/>
+                        </svg>
+                    </div>
+                    <span class="spark s1">✦</span>
+                    <span class="spark s2">✦</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Попередження щодо реклами -->
+        <p class="contacts-notice">
+            Я не співпрацюю з казино, криптопроєктами, сумнівними Telegram-каналами та будь-якою іншою тіньовою рекламою. Подібні листи ігноруються без відповіді.
+        </p>
+    </main>
+
+    <script>
+        // Адреса для відправки форми (поки порожня)
+        const FORM_ENDPOINT = '';
+
+        const $ = id => document.getElementById(id);
+        const form = $('form'), emailEl = $('email'), msgEl = $('message');
+        const sendBtn = $('send'), sendLabel = $('send-label'), statusEl = $('status');
+        const emailHint = $('email-hint'), msgHint = $('message-hint');
+        const EMAIL_HINT = emailHint.textContent, MSG_HINT = msgHint.textContent;
+
+        // Перевірка пошти
+        const EMAIL_RE = /^[A-Za-z0-9._%+-]+@[A-Za-z0-9-]+(\.[A-Za-z0-9-]+)*\.[A-Za-z]{2,}$/;
+        const TYPOS = { 'gmial.com': 'gmail.com', 'gmai.com': 'gmail.com', 'gamil.com': 'gmail.com', 'gmil.com': 'gmail.com',
+                        'gmail.con': 'gmail.com', 'gmail.co': 'gmail.com', 'yaho.com': 'yahoo.com', 'hotmial.com': 'hotmail.com',
+                        'ukr.nt': 'ukr.net', 'ukr.met': 'ukr.net', 'ukt.net': 'ukr.net' };
+
+        async function dns(name, type) {
+            const ctrl = new AbortController(), t = setTimeout(() => ctrl.abort(), 4000);
+            try {
+                const r = await fetch('https://dns.google/resolve?name=' + encodeURIComponent(name) + '&type=' + type, { signal: ctrl.signal });
+                return await r.json();
+            } finally { clearTimeout(t); }
+        }
+
+        async function checkEmail(value) {
+            const v = value.trim().toLowerCase();
+            if (!EMAIL_RE.test(v)) return 'Схоже, адресу введено з помилкою. Приклад: name@gmail.com';
+            const [user, domain] = v.split('@');
+            if (TYPOS[domain]) return 'Можливо, ви мали на увазі ' + user + '@' + TYPOS[domain] + '?';
+            try {
+                const mx = await dns(domain, 'MX');
+                if (mx.Status === 3) return 'Такого поштового домену не існує. Перевірте адресу.';
+                const records = (mx.Answer || []).filter(a => a.type === 15);
+                const realMx = records.filter(a => !/^0\s+\.?$/.test(a.data.trim()));
+                if (!realMx.length) {
+                    const a = await dns(domain, 'A');
+                    if (a.Status === 3 || records.length || !(a.Answer && a.Answer.length)) return 'Цей домен не приймає пошту. Перевірте адресу.';
+                }
+            } catch (e) { }
+            return '';
+        }
+
+        function setError(input, hintEl, text, normalText) {
+            input.classList.remove('invalid');
+            if (text) { void input.offsetWidth; input.classList.add('invalid'); }
+            hintEl.textContent = text || normalText;
+            hintEl.classList.toggle('error', !!text);
+        }
+
+        function flagBtn(on) {
+            sendBtn.classList.remove('invalid');
+            if (on) { void sendBtn.offsetWidth; sendBtn.classList.add('invalid'); }
+        }
+
+        emailEl.addEventListener('blur', async () => {
+            if (emailEl.value.trim()) setError(emailEl, emailHint, await checkEmail(emailEl.value), EMAIL_HINT);
+        });
+        emailEl.addEventListener('input', () => { setError(emailEl, emailHint, '', EMAIL_HINT); flagBtn(false); });
+        msgEl.addEventListener('input', () => { setError(msgEl, msgHint, '', MSG_HINT); flagBtn(false); });
+
+        // Обробка відправки форми
+        let sending = false;
+        form.addEventListener('submit', async e => {
+            e.preventDefault();
+            if (sending || $('honey').value) return;
+            statusEl.textContent = ''; statusEl.className = 'status'; flagBtn(false);
+
+            sending = true; sendBtn.disabled = true; sendLabel.textContent = 'Перевіряю…';
+            const eErr = await checkEmail(emailEl.value);
+            const mErr = msgEl.value.trim().length < 10 ? 'Напишіть хоча б кілька слів про ваш запит.' : '';
+            setError(emailEl, emailHint, eErr, EMAIL_HINT);
+            setError(msgEl, msgHint, mErr, MSG_HINT);
+            if (eErr || mErr) {
+                sending = false; sendBtn.disabled = false; sendLabel.textContent = 'Надіслати';
+                flagBtn(true);
+                (eErr ? emailEl : msgEl).focus();
+                return;
+            }
+
+            if (!FORM_ENDPOINT) {
+                sending = false; sendBtn.disabled = false; sendLabel.textContent = 'Надіслати';
+                form.reset();
+                happyUntil = performance.now() + 3500;
+                updateEye();
+                return;
+            }
+
+            sendLabel.textContent = 'Надсилаю…';
+            try {
+                const res = await fetch(FORM_ENDPOINT, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+                    body: JSON.stringify({
+                        email: emailEl.value.trim(),
+                        message: msgEl.value.trim(),
+                        _replyto: emailEl.value.trim(),
+                        _subject: 'Новий лист з сайту Lsa2923',
+                        _template: 'table',
+                        _captcha: 'false'
+                    })
+                });
+                const data = await res.json().catch(() => ({}));
+                if (!res.ok || data.success === false || data.success === 'false') throw new Error('send failed');
+                statusEl.className = 'status ok';
+                statusEl.textContent = 'Дякую! Лист надіслано. Я відповім на вказану пошту.';
+                form.reset();
+                happyUntil = performance.now() + 3500;
+            } catch (err) {
+                statusEl.className = 'status fail';
+                statusEl.textContent = 'Не вдалося надіслати лист. Спробуйте ще раз трохи пізніше.';
+                flagBtn(true);
+            }
+            sending = false; sendBtn.disabled = false; sendLabel.textContent = 'Надіслати';
+            updateEye();
+        });
+
+        // Живе око
+        const wrap = $('eye-wrap'), eye = $('eye'), pupilBox = $('pupil'), loupeBox = $('loupe');
+        let mouse = { x: innerWidth / 2, y: innerHeight / 2 };
+        let pressed = false, overEye = false, overBtn = false;
+        let angryUntil = 0, happyUntil = 0, typingUntil = 0, flashUntil = 0;
+
+        function currentMood(now, dist, radius) {
+            if (now < flashUntil) return 'closed';
+            if (pressed) return 'closed';
+            if (now < angryUntil) return 'angry';
+            if (now < happyUntil) return 'happy';
+            if (overEye) return 'squint';
+            if (now < typingUntil) return 'loupe';
+            if (overBtn) return 'peek';
+            if (dist < radius * 1.9) return 'shy';
+            return 'idle';
+        }
+
+        function dirTo(x, y, c) {
+            const dx = x - c.x, dy = y - c.y, d = Math.hypot(dx, dy);
+            return { ux: d ? dx / d : 1, uy: d ? dy / d : 0, d };
+        }
+
+        function updateEye() {
+            const r = eye.getBoundingClientRect();
+            const c = { x: r.left + r.width / 2, y: r.top + r.height / 2 };
+            const radius = r.width / 2;
+            const maxOff = radius - r.width * 0.105 - radius * 0.12;
+            const toMouse = dirTo(mouse.x, mouse.y, c);
+            const mood = currentMood(performance.now(), toMouse.d, radius);
+            if (wrap.dataset.mood !== mood) wrap.dataset.mood = mood;
+
+            let x = 0, y = 0;
+            if (mood === 'idle' || mood === 'squint' || mood === 'angry') {
+                const k = Math.min(toMouse.d, maxOff); x = toMouse.ux * k; y = toMouse.uy * k;
+            } else if (mood === 'shy') {
+                x = -toMouse.ux * maxOff * 0.9; y = -toMouse.uy * maxOff * 0.9;
+            } else if (mood === 'peek' || mood === 'loupe') {
+                const target = mood === 'peek' ? sendBtn : (document.activeElement === emailEl ? emailEl : msgEl);
+                const tr = target.getBoundingClientRect();
+                const t = dirTo(tr.left + tr.width / 2, tr.top + tr.height / 2, c);
+                x = t.ux * maxOff * 0.9; y = t.uy * maxOff * 0.9;
+            } else if (mood === 'happy') { y = -maxOff * 0.15; }
+
+            const tf = 'translate(' + x.toFixed(1) + 'px,' + y.toFixed(1) + 'px)';
+            pupilBox.style.transform = tf;
+            loupeBox.style.transform = tf;
+        }
+
+        document.addEventListener('pointermove', e => { mouse.x = e.clientX; mouse.y = e.clientY; updateEye(); });
+        window.addEventListener('scroll', updateEye, { passive: true });
+        window.addEventListener('resize', updateEye);
+
+        eye.addEventListener('pointerenter', () => { overEye = true; updateEye(); });
+        eye.addEventListener('pointerleave', () => { overEye = false; updateEye(); });
+        eye.addEventListener('pointerdown', () => { pressed = true; updateEye(); });
+        document.addEventListener('pointerup', () => {
+            if (!pressed) return;
+            pressed = false; angryUntil = performance.now() + 1500; updateEye();
+        });
+
+        sendBtn.addEventListener('pointerenter', () => { overBtn = true; updateEye(); });
+        sendBtn.addEventListener('pointerleave', () => { overBtn = false; updateEye(); });
+        [emailEl, msgEl].forEach(el => el.addEventListener('input', () => { typingUntil = performance.now() + 2500; updateEye(); }));
+
+        // Реакція на спалах (flash.js)
+        window.addEventListener('screenflash', () => {
+            flashUntil = performance.now() + 1000;
+            angryUntil = flashUntil + 1500;
+            updateEye();
+        });
+
+        setInterval(updateEye, 150);
+
+        // Випадкове моргання
+        (function blinkLoop() {
+            setTimeout(() => {
+                const m = wrap.dataset.mood;
+                if (m === 'idle' || m === 'shy') {
+                    wrap.classList.add('blink');
+                    setTimeout(() => wrap.classList.remove('blink'), 150);
+                }
+                blinkLoop();
+            }, 2200 + Math.random() * 3500);
+        })();
+
+        updateEye();
+    </script>
+    <script src="flash.js"></script>
+</body>
+</html>

@@ -1,0 +1,823 @@
+/* Базові стилі */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background-color: #0E0E10;
+    color: white;
+    font-family: 'Coda Caption', sans-serif;
+    overflow-x: hidden;
+}
+
+/* Шапка та навігація */
+header {
+    background-color: #000000;
+    padding: 18px 50px;
+    position: relative;
+    z-index: 100;
+}
+
+.main-menu {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 35px;
+}
+
+.home-link {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 58px;
+    height: 58px;
+    border-radius: 50%;
+    background-color: #000000;
+    color: white;
+    text-decoration: none;
+    border: 3px solid transparent;
+    transition: all 0.2s ease-in-out;
+}
+
+.home-link.active,
+.home-link:hover {
+    border-color: #F683E1;
+}
+
+/* Логотип-яблуко */
+.home-link svg {
+    width: 48px;
+    height: 48px;
+}
+
+.apple-body {
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 3;
+    stroke-linejoin: round;
+    stroke-linecap: round;
+}
+
+.apple-l {
+    fill: currentColor;
+}
+
+.main-menu a:not(.home-link) {
+    color: white;
+    text-decoration: none;
+    font-size: 17px;
+    position: relative;
+    padding-bottom: 6px;
+    transition: color 0.2s ease;
+}
+
+.main-menu a:not(.home-link)::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 0%;
+    height: 3px;
+    background-color: #6C3569;
+    border-radius: 2px;
+    transition: width 0.25s ease;
+}
+
+.main-menu a:not(.home-link):hover::after {
+    width: 100%;
+}
+
+/* Головна сторінка */
+.hero-section {
+    position: relative;
+    width: 100%;
+    min-height: calc(100vh - 94px);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+}
+
+/* Фон: папір та місто */
+.hero-bg-paper {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 1;
+    background-image: url('./images/texture/paper-texture.png');
+    background-size: cover;
+    background-position: center;
+    mix-blend-mode: multiply;
+    opacity: 0.7;
+    pointer-events: none;
+}
+
+.hero-bg-city {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 2;
+    background-image: url('./images/fon/City.png');
+    background-size: 100% 100%;
+    background-position: center bottom;
+    mix-blend-mode: color-dodge;
+    opacity: 0.8;
+}
+
+/* Нікнейм та аватари */
+.center-content {
+    text-align: center;
+    margin-bottom: 60px;
+    z-index: 5;
+}
+
+.nickname-wrapper {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.nickname {
+    font-family: 'Protest Revolution', sans-serif;
+    font-size: 110px;
+    color: white;
+    letter-spacing: 5px;
+    margin: 0 40px;
+    position: relative;
+    z-index: 6;
+    transition: all 0.3s ease;
+    cursor: default;
+}
+
+.nickname:hover {
+    text-shadow: 4px 0px 0px rgba(246, 131, 225, 0.8), -4px 0px 0px rgba(108, 53, 105, 0.8);
+    transform: scale(1.04);
+}
+
+.avatar {
+    position: absolute;
+    width: 130px;
+    opacity: 0;
+    transition: all 0.4s ease;
+    z-index: 5;
+    pointer-events: none;
+}
+
+.avatar-left {
+    left: -110px;
+    transform: translateX(-30px);
+}
+
+.avatar-right {
+    right: -110px;
+    transform: translateX(30px);
+}
+
+.nickname-wrapper:hover .avatar {
+    opacity: 0.85;
+    transform: translateX(0);
+}
+
+/* Соцмережі */
+.social-container {
+    display: flex;
+    gap: 60px;
+    z-index: 5;
+    margin-top: 10px;
+    position: relative;
+}
+
+.social-item {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-decoration: none;
+    width: 140px;
+    height: 140px;
+}
+
+.icon-circle {
+    width: 130px;
+    height: 130px;
+    border-radius: 50%;
+    background-color: #6C3569;
+    border: 5px solid transparent;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    position: relative;
+    z-index: 2;
+    transition: all 0.3s ease;
+}
+
+.social-item:hover .icon-circle {
+    border-color: #F683E1;
+    transform: scale(1.05);
+}
+
+.icon-circle img {
+    width: 60px;
+    height: 60px;
+    object-fit: contain;
+    filter: brightness(0) invert(1);
+}
+
+/* Руки при наведенні */
+.hover-hand {
+    position: absolute;
+    opacity: 0;
+    z-index: 10;
+    transition: opacity 0.3s ease;
+    pointer-events: none;
+}
+
+.social-item:hover .hover-hand {
+    opacity: 0.9;
+}
+
+/* Ліва рука (Twitch) */
+.hand-left {
+    --w: max(440px, calc(55vw - 250px));
+    width: var(--w);
+    right: calc(100% - 20px - 0.08 * var(--w));
+    top: calc(65px - 0.358 * var(--w));
+}
+
+/* Центральна рука (Telegram) */
+.hand-center {
+    --w: max(720px, calc((50vh - 130px) / 0.47));
+    width: var(--w);
+    left: calc(270px - 0.49 * var(--w));
+    top: calc(90px - 0.03 * var(--w));
+}
+
+/* Права рука (YouTube) */
+.hand-right {
+    --w: max(640px, calc((50vw - 200px) / 0.69));
+    --angle: 58deg;
+    width: var(--w);
+    left: calc(510px - 0.355 * var(--w));
+    top: calc(45px - 0.073 * var(--w));
+    transform-origin: 35.5% 8.9%;
+    transform: rotate(var(--angle)) scaleY(-1);
+}
+
+/* Сторінка "Про мене" */
+.about-page {
+    background-color: #000000;
+}
+
+.about-page header {
+    background-color: #000000;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.about-page .home-link:hover {
+    border-color: #ffffff !important;
+}
+
+.about-page .apple-body { fill: #ffffff; stroke: #ffffff; }
+.about-page .apple-l { fill: #000000; }
+
+.about-page .main-menu a:not(.home-link):not(.active)::after {
+    background-color: #ffffff;
+}
+
+.about-page .main-menu a:not(.home-link):not(.active):hover::after {
+    background-color: #ffffff !important;
+    width: 100%;
+}
+
+.about-page .main-menu a.active::after {
+    content: '';
+    position: absolute;
+    bottom: -3px;
+    left: 0;
+    width: 100%;
+    height: 4px;
+    background-color: #000000;
+    border: 1px solid #ffffff;
+    border-radius: 1px;
+    transition: none;
+}
+
+/* Темна кімната (ліхтарик) */
+.dark-room {
+    position: relative;
+    width: 100%;
+    min-height: calc(100vh - 94px);
+    background-color: #000000;
+    color: #ffffff;
+    font-family: 'Courier Prime', monospace;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-start;
+    padding-top: 40px;
+    padding-bottom: 60px;
+    cursor: crosshair;
+
+    -webkit-mask-image: radial-gradient(circle 280px at var(--x, 50%) var(--y, 50%), black 0%, rgba(0,0,0,0.8) 40%, transparent 100%);
+    mask-image: radial-gradient(circle 280px at var(--x, 50%) var(--y, 50%), black 0%, rgba(0,0,0,0.8) 40%, transparent 100%);
+}
+
+.secret-document {
+    width: 800px;
+    max-width: 90%;
+    font-size: 18px;
+    line-height: 1.6;
+    letter-spacing: 0.5px;
+}
+
+.secret-document p {
+    margin-bottom: 25px;
+}
+
+/* Глітч-цензура */
+.redacted {
+    display: inline-block;
+    background-color: #ffffff;
+    color: #ffffff;
+    padding: 0 2px;
+    cursor: help;
+}
+
+.redacted-name:hover {
+    animation: block-glitch-bw 0.2s infinite;
+}
+
+.redacted-age {
+    position: relative;
+}
+
+.redacted-age:hover {
+    background-color: transparent;
+    color: #ffffff;
+    font-weight: bold;
+    animation: text-glitch-bw 0.2s infinite;
+}
+
+@keyframes block-glitch-bw {
+    0% { transform: translate(0) skew(0deg); }
+    20% { transform: translate(-2px, 1px) skew(5deg); box-shadow: 2px 0 #fff, -2px 0 #555; }
+    40% { transform: translate(2px, -1px) skew(-5deg); box-shadow: -2px 0 #fff, 2px 0 #555; }
+    60% { transform: translate(-1px, 2px) skew(2deg); box-shadow: 2px 0 #fff, -2px 0 #555; }
+    80% { transform: translate(1px, -2px) skew(-2deg); box-shadow: -2px 0 #fff, 2px 0 #555; }
+    100% { transform: translate(0) skew(0deg); }
+}
+
+@keyframes text-glitch-bw {
+    0% { transform: translate(0); text-shadow: none; }
+    20% { transform: translate(-2px, 1px); text-shadow: 2px 0 #fff, -2px 0 #555; }
+    40% { transform: translate(2px, -1px); text-shadow: -2px 0 #fff, 2px 0 #555; }
+    60% { transform: translate(-1px, 2px); text-shadow: 2px 0 #fff, -2px 0 #555; }
+    100% { transform: translate(0); text-shadow: none; }
+}
+
+/* Живе око */
+.eye-container {
+    position: relative;
+    margin-top: 50px;
+    display: flex;
+    justify-content: center;
+    width: 100%;
+}
+
+.creepy-eye {
+    width: 140px;
+    height: 140px;
+    background-color: #ffffff;
+    border-radius: 50%;
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    box-shadow: 0 0 15px rgba(255, 255, 255, 0.1);
+    transition: transform 0.15s ease;
+}
+
+.eyelid-top, .eyelid-bottom {
+    position: absolute;
+    left: -20%;
+    width: 140%;
+    height: 100%;
+    background-color: #000000;
+    z-index: 10;
+    pointer-events: none;
+    transition: all 0.1s ease;
+}
+
+.eyelid-top { top: -110%; }
+.eyelid-bottom { bottom: -110%; }
+
+.pupil-container {
+    position: absolute;
+    transition: transform 0.05s linear;
+    z-index: 5;
+}
+
+.pupil {
+    width: 40px;
+    height: 40px;
+    background-color: #000000;
+    border-radius: 50%;
+    position: relative;
+    transition: transform 0.2s ease;
+}
+
+.pupil::after {
+    content: '';
+    position: absolute;
+    top: 8px;
+    right: 8px;
+    width: 10px;
+    height: 10px;
+    background-color: #ffffff;
+    border-radius: 50%;
+}
+
+.creepy-eye.blinded {
+    animation: eye-glitch-bw 0.15s infinite;
+}
+.creepy-eye.blinded .eyelid-top { top: -65%; transform: rotate(15deg); }
+.creepy-eye.blinded .eyelid-bottom { bottom: -65%; transform: rotate(-10deg); }
+.creepy-eye.blinded .pupil { transform: scale(0.6); }
+
+@keyframes eye-glitch-bw {
+    0% { transform: translate(0, 0) skew(0deg); box-shadow: 0 0 15px #fff; }
+    25% { transform: translate(-3px, 2px) skew(2deg); box-shadow: 3px 0 0 #fff, -3px 0 0 #555; }
+    50% { transform: translate(3px, -2px) skew(-2deg); box-shadow: -3px 0 0 #fff, 3px 0 0 #555; }
+    75% { transform: translate(-2px, -3px) skew(1deg); box-shadow: 3px 0 0 #fff, -3px 0 0 #555; }
+    100% { transform: translate(0, 0) skew(0deg); box-shadow: 0 0 15px #fff; }
+}
+
+/* Емоції ока */
+.creepy-eye.squint .eyelid-top { top: -68%; transform: rotate(6deg); }
+.creepy-eye.squint .eyelid-bottom { bottom: -68%; transform: rotate(-4deg); }
+.creepy-eye.squint .pupil { transform: scale(0.85); }
+
+.creepy-eye.surprised { transform: scale(1.15); }
+.creepy-eye.surprised .pupil { transform: scale(0.4); }
+
+.creepy-eye.sleepy .eyelid-top { top: -45%; }
+.creepy-eye.sleepy .eyelid-bottom { bottom: -75%; }
+.creepy-eye.sleepy .pupil { transform: scale(0.9); }
+
+.creepy-eye.blink .eyelid-top { top: -50%; transform: none; }
+.creepy-eye.blink .eyelid-bottom { bottom: -50%; transform: none; }
+
+/* Реакція на спалах */
+.creepy-eye.flashed .eyelid-top { top: -50%; transform: none; }
+.creepy-eye.flashed .eyelid-bottom { bottom: -50%; transform: none; }
+.creepy-eye.dazed .eyelid-top { top: -72%; transform: none; }
+.creepy-eye.dazed .eyelid-bottom { bottom: -72%; transform: none; }
+.creepy-eye.dazed .pupil { transform: scale(0.35); }
+
+/* Перемикач "Весь текст" */
+.dark-room.lights-on {
+    -webkit-mask-image: none;
+    mask-image: none;
+    cursor: default;
+}
+
+.reveal-toggle {
+    position: fixed;
+    top: 50%;
+    right: 20px;
+    transform: translateY(-50%);
+    z-index: 200;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 10px 14px;
+    background-color: #000000;
+    color: #ffffff;
+    border: 1px solid #ffffff;
+    border-radius: 30px;
+    font-family: 'Courier Prime', monospace;
+    font-size: 13px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: background-color 0.2s ease;
+}
+
+.reveal-toggle:hover { background-color: #1a1a1a; }
+.reveal-toggle:focus-visible { outline: 2px solid #ffffff; outline-offset: 3px; }
+
+.reveal-track {
+    position: relative;
+    flex-shrink: 0;
+    width: 44px;
+    height: 22px;
+    border: 1px solid #ffffff;
+    border-radius: 12px;
+    background-color: #000000;
+    transition: background-color 0.2s ease;
+}
+
+.reveal-knob {
+    position: absolute;
+    top: 2px;
+    left: 2px;
+    width: 16px;
+    height: 16px;
+    border-radius: 50%;
+    background-color: #ffffff;
+    transition: transform 0.2s ease, background-color 0.2s ease;
+}
+
+.reveal-toggle[aria-checked="true"] .reveal-track { background-color: #ffffff; }
+.reveal-toggle[aria-checked="true"] .reveal-knob { transform: translateX(22px); background-color: #000000; }
+
+@media (max-width: 1300px) {
+    .reveal-toggle {
+        top: auto;
+        bottom: 20px;
+        transform: none;
+    }
+}
+
+/* Сторінка "Розклад" */
+.schedule-page .main-menu a:not(.home-link):not(.active)::after {
+    background-color: #021481;
+}
+
+.schedule-page .main-menu a.active::after {
+    background-color: #0EB2F4;
+    width: 100%;
+}
+
+.schedule-page .main-menu a:not(.home-link):not(.active):hover::after {
+    background-color: #021481 !important;
+    width: 100%;
+}
+
+.schedule-page .home-link:hover {
+    border-color: #021481 !important;
+}
+
+.schedule-section {
+    position: relative;
+    width: 100%;
+    min-height: calc(100vh - 94px);
+    background: linear-gradient(180deg, #0EB2F4 0%, #021481 100%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 50px 20px;
+    overflow: hidden;
+}
+
+/* Фон води */
+.schedule-bg-water {
+    position: absolute;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background-image: url('images/texture/water-texture.png');
+    background-size: cover;
+    background-position: center;
+    mix-blend-mode: overlay;
+    opacity: 0.4;
+    z-index: 1;
+    pointer-events: none;
+}
+
+/* Ряд карток розкладу */
+.schedule-row {
+    position: relative;
+    z-index: 2;
+    background-color: rgba(2, 20, 129, 0.7);
+    border-radius: 18px;
+    padding: 25px;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 25px;
+    max-width: 1100px;
+    width: 100%;
+    margin-bottom: 30px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+}
+
+.schedule-card {
+    background-color: #021481;
+    border-radius: 12px;
+    padding: 10px;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.schedule-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.5);
+}
+
+.card-clip {
+    position: relative;
+    border-radius: 6px;
+    overflow: hidden;
+    aspect-ratio: 3 / 4;
+}
+
+.card-link {
+    display: block;
+    width: 100%;
+    height: 100%;
+    text-decoration: none;
+}
+
+.cover-image {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    transition: filter 0.3s ease;
+}
+
+.schedule-card:hover .cover-image {
+    filter: brightness(0.6);
+}
+
+/* Плашка часу при наведенні */
+.hover-time {
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    background-color: #ffffff;
+    color: #000000;
+    text-align: center;
+    padding: 8px 5px;
+    font-family: 'Coda Caption', sans-serif;
+    font-size: 14px;
+    white-space: nowrap;
+    font-weight: bold;
+    transform: translateY(-100%);
+    opacity: 0;
+    transition: all 0.3s ease;
+    pointer-events: none;
+}
+
+/* Кнопки платформ при наведенні */
+.hover-platforms {
+    position: absolute;
+    bottom: 0; left: 0; right: 0;
+    display: flex;
+    transform: translateY(100%);
+    transition: transform 0.3s ease;
+    z-index: 10;
+}
+
+.schedule-card:hover .hover-time {
+    transform: translateY(0);
+    opacity: 1;
+}
+
+.schedule-card:hover .hover-platforms {
+    transform: translateY(0);
+}
+
+.platform {
+    flex: 1;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 10px 0;
+    text-decoration: none;
+    transition: filter 0.2s ease;
+}
+
+.platform:hover {
+    filter: brightness(1.2);
+}
+
+.platform.twitch { background-color: #6C3569; }
+.platform.youtube { background-color: #FF0001; }
+
+.platform img {
+    height: 20px;
+    object-fit: contain;
+    filter: brightness(0) invert(1);
+}
+
+.schedule-notice {
+    position: relative;
+    z-index: 2;
+    color: #ffffff;
+    font-family: 'Coda Caption', sans-serif;
+    font-size: 18px;
+    letter-spacing: 1px;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.8);
+    margin-top: 10px;
+}
+
+/* Сторінка "Проєкти" */
+.projects-page .main-menu a:not(.home-link):not(.active)::after {
+    background-color: #133715;
+}
+
+.projects-page .main-menu a.active::after {
+    background-color: #64BD6C;
+    width: 100%;
+}
+
+.projects-page .main-menu a:not(.home-link):not(.active):hover::after {
+    background-color: #133715 !important;
+    width: 100%;
+}
+
+.projects-page .home-link:hover {
+    border-color: #133715 !important;
+}
+
+.projects-page .apple-body { fill: #64BD6C; stroke: #64BD6C; }
+.projects-page .apple-l { fill: #000000; }
+
+.projects-section {
+    position: relative;
+    width: 100%;
+    min-height: calc(100vh - 94px);
+    background: linear-gradient(180deg, #28320A 18%, #133715 100%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-start;
+    padding: 60px 20px;
+    overflow: hidden;
+}
+
+/* Фон туману */
+.projects-bg-fog {
+    position: absolute;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background-image: url('images/texture/Fog-texture.png');
+    background-size: cover;
+    background-position: center;
+    mix-blend-mode: multiply;
+    opacity: 0.5;
+    z-index: 1;
+    pointer-events: none;
+}
+
+/* Сітка проєктів */
+.projects-grid {
+    position: relative;
+    z-index: 2;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 30px;
+    max-width: 1100px;
+    width: 100%;
+    margin-bottom: 30px;
+}
+
+.project-card {
+    position: relative;
+    background-color: rgba(85, 71, 68, 0.3);
+    border-radius: 0;
+    aspect-ratio: 3 / 4;
+    overflow: hidden;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.project-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.5);
+}
+
+/* Заглушка-печиво для порожніх карток */
+.cookie-placeholder {
+    position: absolute;
+    top: 0; left: 0; right: 0; bottom: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 1;
+}
+
+.project-card .card-link {
+    display: block;
+    width: 100%;
+    height: 100%;
+    text-decoration: none;
+    position: relative;
+    z-index: 2;
+}
+
+.project-cover {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    transition: filter 0.2s ease;
+}
+
+.project-card:hover .project-cover {
+    filter: brightness(1.15);
+}
